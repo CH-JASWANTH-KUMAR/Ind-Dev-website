@@ -1,0 +1,220 @@
+.showcaseContainer {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px; /* 3D perspective viewport */
+  user-select: none;
+}
+
+.cardStack {
+  position: relative;
+  width: 320px;
+  height: 380px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcaseCard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 380px;
+  background: rgba(13, 14, 18, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.6s ease,
+              border-color 0.6s ease,
+              background-color 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+/* Light mode card adaptations */
+.theme-light .showcaseCard {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Card Positions */
+.card1 {
+  transform: translate3d(0, 0, 0px);
+  z-index: 3;
+}
+
+.card2 {
+  transform: translate3d(24px, 24px, -40px) rotateZ(2deg);
+  z-index: 2;
+  opacity: 0.85;
+}
+
+.card3 {
+  transform: translate3d(-24px, -24px, -80px) rotateZ(-3deg);
+  z-index: 1;
+  opacity: 0.65;
+}
+
+/* Stack Hover expansion states */
+.cardStack:hover .card1 {
+  transform: translate3d(80px, -40px, 40px) rotateY(-15deg) rotateZ(5deg);
+  border-color: var(--primary-neon);
+  box-shadow: 0 40px 80px var(--accent-glow);
+}
+
+.cardStack:hover .card2 {
+  transform: translate3d(0px, 0px, 0px);
+  opacity: 1;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.cardStack:hover .card3 {
+  transform: translate3d(-80px, 40px, -20px) rotateY(15deg) rotateZ(-5deg);
+  opacity: 0.95;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Card Content Blocks */
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardPill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: var(--accent-glow);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.cardDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: var(--radius-full);
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 12px;
+  color: var(--text-primary);
+}
+
+.cardGraphic {
+  flex-grow: 1;
+  margin: 16px 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: rgba(5, 5, 5, 0.3);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.theme-light .cardGraphic {
+  background-color: rgba(243, 242, 236, 0.6);
+}
+
+/* Graphic styles - UI/UX Wireframe */
+.wireframeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  height: 100%;
+}
+
+.wireframeHeader {
+  grid-column: span 3;
+  height: 12px;
+  background-color: var(--border);
+  border-radius: 2px;
+}
+
+.wireframeHero {
+  grid-column: span 2;
+  height: 60px;
+  background-color: var(--accent-glow);
+  border: 1px dashed var(--accent);
+  border-radius: 4px;
+}
+
+.wireframeSidebar {
+  height: 60px;
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+.wireframeText {
+  grid-column: span 3;
+  height: 6px;
+  background-color: var(--border);
+  border-radius: 1px;
+}
+
+/* Graphic styles - Code Window */
+.codeTitle {
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.codeBlock {
+  font-family: monospace;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.codeLine1 { color: #f47067; }
+.codeLine2 { color: #d4f446; padding-left: 8px; }
+.codeLine3 { color: #2b82c9; padding-left: 8px; }
+
+/* Graphic styles - Automation Flowchart */
+.flowNode {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.65rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.flowConnector {
+  width: 2px;
+  height: 12px;
+  background-color: var(--accent);
+  margin: 0 auto;
+}
+
+.cardFooter {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 992px) {
+  .showcaseContainer {
+    height: 420px;
+  }
+}

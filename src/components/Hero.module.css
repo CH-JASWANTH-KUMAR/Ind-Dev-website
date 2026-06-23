@@ -1,0 +1,200 @@
+.heroSection {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 32px 80px 32px;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Subtle background aura glow behind the text */
+.glow {
+  position: absolute;
+  top: 15%;
+  left: 5%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.leftSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+/* Badge styled like screenshots */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--primary-neon);
+  border-radius: var(--radius-full);
+  display: inline-block;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 4.25rem;
+  font-weight: 500; /* Sleek, elegant weight inspired by editorial brands */
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+  transition: color 0.4s ease;
+}
+
+.highlightText {
+  color: var(--primary-neon);
+  font-style: italic; /* Adding dynamic italic highlight typical of premium serif layouts */
+}
+
+/* In light mode, if neon lime is too bright on light backgrounds, style it darker */
+.theme-light .highlightText {
+  color: #1a5e35;
+  text-shadow: none;
+}
+
+.subtext {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 520px;
+  transition: color 0.4s ease;
+}
+
+/* CTA Buttons styled like reference screenshot */
+.ctaGroup {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.primaryCta {
+  background-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 16px 28px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primaryCta:hover,
+.primaryCta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-glow);
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.secondaryCta {
+  background-color: transparent;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 16px 28px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.secondaryCta:hover,
+.secondaryCta:focus-visible {
+  border-color: var(--text-primary);
+  background-color: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+/* Right Side story mode wrapper */
+.rightSide {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+@media (max-width: 992px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    text-align: center;
+  }
+  .leftSide {
+    align-items: center;
+  }
+  .heading {
+    font-size: 3rem;
+  }
+  .ctaGroup {
+    justify-content: center;
+  }
+  .rightSide {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .heroSection {
+    padding: 120px 20px 60px 20px;
+  }
+  .heading {
+    font-size: 2.25rem;
+  }
+  .subtext {
+    font-size: 0.95rem;
+  }
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+  }
+  .primaryCta, .secondaryCta {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 24px;
+  }
+}

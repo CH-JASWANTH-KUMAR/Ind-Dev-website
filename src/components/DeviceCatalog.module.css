@@ -1,0 +1,339 @@
+.catalogContainer {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  height: 460px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+  margin: 0 auto;
+}
+
+.device {
+  position: absolute;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.screenContent {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: #111;
+}
+
+.screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 1. Tablet Frame (Left Side, background/mid layer) */
+.tablet {
+  width: 240px;
+  height: 340px;
+  top: 30px;
+  left: 10px;
+  z-index: 2;
+  border-radius: 16px;
+  border: 10px solid #161616;
+  border-bottom: 24px solid #161616; /* Wider bottom bezel for iPad home button style */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 
+              0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.tabletBezel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.tabletCamera {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #333;
+  z-index: 10;
+}
+
+.tabletHomeBtn {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: transparent;
+  z-index: 10;
+}
+
+/* 2. Laptop Frame (Right Side, background/mid layer) */
+.laptop {
+  width: 410px;
+  top: 60px;
+  right: 10px;
+  z-index: 1;
+  background-color: transparent;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.laptopScreen {
+  width: 100%;
+  height: 250px;
+  border-radius: 12px 12px 0 0;
+  border: 5px solid #161616;
+  border-bottom: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.browserHeader {
+  height: 24px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  position: relative;
+}
+
+.controls {
+  display: flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.addressBar {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  color: #666;
+  background-color: #111;
+  padding: 2px 14px;
+  border-radius: 4px;
+  margin: 0 auto;
+  min-width: 140px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.laptopScreen .screenContent {
+  height: calc(100% - 24px);
+}
+
+/* Sleek CSS Laptop base matching reference screenshot */
+.laptopBase {
+  width: 470px; /* Base is wider than screen */
+  height: 14px;
+  background: linear-gradient(to bottom, #dedede 0%, #b5b5b5 100%);
+  border-radius: 0 0 12px 12px;
+  border-top: 1px solid #eeeeee;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+.laptopBase::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 3px;
+  background-color: #333;
+  border-radius: 0 0 3px 3px;
+}
+
+/* 3. Mobile Phone Frame (Center Foreground layer, overlapping Tablet and Laptop) */
+.mobile {
+  width: 130px;
+  height: 260px;
+  top: 100px;
+  left: 200px;
+  z-index: 10; /* Sitting in front of both tablet and laptop */
+  border-radius: 20px;
+  border: 6px solid #1c1c1e;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 
+              0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.mobileBezel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.dynamicIsland {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 10px;
+  border-radius: 5px;
+  background-color: #000;
+  z-index: 10;
+}
+
+/* Light theme adaptations */
+.theme-light .tablet {
+  border-color: #e5e3dd;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+.theme-light .tabletHomeBtn {
+  border-color: rgba(0, 0, 0, 0.15);
+}
+.theme-light .laptopScreen {
+  border-color: #e5e3dd;
+}
+.theme-light .browserHeader {
+  background-color: #f3f2ec;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.theme-light .addressBar {
+  background-color: #ffffff;
+  color: #888;
+}
+.theme-light .laptopBase {
+  background: linear-gradient(to bottom, #f3f2ec 0%, #d5d3cc 100%);
+  border-top: 1px solid #ffffff;
+}
+.theme-light .mobile {
+  border-color: #e5e3dd;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive configurations */
+@media (max-width: 1200px) {
+  .catalogContainer {
+    max-width: 540px;
+  }
+  .tablet {
+    width: 190px;
+    height: 270px;
+  }
+  .laptop {
+    width: 320px;
+    top: 90px;
+  }
+  .laptopScreen {
+    height: 190px;
+  }
+  .laptopBase {
+    width: 370px;
+  }
+  .mobile {
+    width: 110px;
+    height: 220px;
+    left: 170px;
+    top: 130px;
+  }
+}
+
+@media (max-width: 992px) {
+  .catalogContainer {
+    max-width: 480px;
+    height: 380px;
+  }
+  .tablet {
+    width: 170px;
+    height: 240px;
+    top: 30px;
+    left: 10px;
+  }
+  .laptop {
+    width: 290px;
+    top: 80px;
+    right: 10px;
+  }
+  .laptopScreen {
+    height: 170px;
+  }
+  .laptopBase {
+    width: 330px;
+  }
+  .mobile {
+    width: 100px;
+    height: 200px;
+    left: 150px;
+    top: 120px;
+  }
+}
+
+@media (max-width: 576px) {
+  .catalogContainer {
+    max-width: 330px;
+    height: 280px;
+  }
+  .tablet {
+    width: 110px;
+    height: 160px;
+    top: 30px;
+    left: 5px;
+    border-width: 6px;
+    border-bottom-width: 12px;
+  }
+  .tabletHomeBtn {
+    width: 8px;
+    height: 8px;
+    bottom: -9px;
+  }
+  .laptop {
+    width: 200px;
+    top: 60px;
+    right: 5px;
+  }
+  .laptopScreen {
+    height: 120px;
+    border-width: 3px;
+  }
+  .laptopBase {
+    width: 230px;
+    height: 8px;
+    border-radius: 0 0 8px 8px;
+  }
+  .browserHeader {
+    height: 16px;
+  }
+  .addressBar {
+    display: none;
+  }
+  .laptopScreen .screenContent {
+    height: calc(100% - 16px);
+  }
+  .mobile {
+    width: 70px;
+    height: 140px;
+    left: 100px;
+    top: 90px;
+    border-width: 4px;
+    border-radius: 12px;
+  }
+  .dynamicIsland {
+    width: 24px;
+    height: 6px;
+    top: 2px;
+  }
+}

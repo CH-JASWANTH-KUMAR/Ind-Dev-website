@@ -1,0 +1,127 @@
+.whySection {
+  padding: 120px 32px;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  position: relative;
+  z-index: 5;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.subheading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 3.25rem;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin-top: 12px;
+}
+
+.headingHighlight {
+  color: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.card {
+  background-color: rgba(13, 14, 18, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: var(--transition-smooth);
+  cursor: default;
+  outline: none;
+}
+
+.theme-light .card {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(212, 244, 70, 0.45);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.theme-light .card:hover,
+.theme-light .card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+}
+
+.iconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-glow);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-bounce);
+}
+
+.card:hover .iconWrapper,
+.card:focus-visible .iconWrapper {
+  background-color: var(--accent);
+  color: var(--bg);
+  transform: rotate(5deg) scale(1.05);
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .card {
+    padding: 32px;
+  }
+  .whySection {
+    padding: 80px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heading {
+    font-size: 2.25rem;
+  }
+}
